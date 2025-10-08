@@ -1,12 +1,42 @@
 package com.pluralsight;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.util.regex.Pattern;
 
 public class App {
     public static void main(String[] args) {
+
+        Employee[] employees = readEmployees();
+
+        for (Employee employee: employees) {
+            System.out.println(employee);
+        }
+
+//        try {
+//            // create a FileWriter
+//            FileWriter fileWriter = new FileWriter("payroll.csv", true);
+//            // create a BufferedWriter
+//            BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
+//            // write to the file
+//            bufferedWriter.write("line 1 is here \n");
+//            bufferedWriter.write("line 2 is here \n");
+//            bufferedWriter.write("line 3 is here \n");
+//
+//            // close the writer
+//            bufferedWriter.close();
+//        } catch (IOException e) {
+//            System.out.println("ERROR: An unexpected error occurred");
+//            e.getStackTrace();
+//        }
+
+
+
+
+
+    }
+
+    private static Employee[] readEmployees() {
+        Employee[] employees = new Employee[8];
 
         try {
             // create a FileReader object connected to the File
@@ -15,12 +45,13 @@ public class App {
             BufferedReader bufferedReader = new BufferedReader(fileReader);
             String line;
 
-
             //skip header line
             bufferedReader.readLine();
+
+            int index = 0;
             // read until there is no more data
             while ((line = bufferedReader.readLine()) != null) {
-                System.out.println(line);
+//                System.out.println(line);
                 String[] parts = line.split(Pattern.quote("|"));
 
 
@@ -45,7 +76,15 @@ public class App {
 //                employee.setHoursWorked(Double.parseDouble(parts[2]));
 
 
-                System.out.println(employee);
+                String payRateAsString = parts[3];
+                double payRate = Double.parseDouble(payRateAsString);
+                employee.setPayRate(payRate);
+//                OR
+//                employee.setPayRate(Double.parseDouble(parts[3]));
+
+                employees[index] = employee;
+//                System.out.println(employee);
+                index = index + 1; //index++
             }
             // close the stream and release the resources
             bufferedReader.close();
@@ -53,6 +92,9 @@ public class App {
             // display stack trace if there was an error
             e.printStackTrace();
         }
+
+        return employees;
+
 
     }
 }
