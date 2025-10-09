@@ -1,12 +1,13 @@
 package com.pluralsight;
 
 import java.io.*;
+import java.util.ArrayList;
 import java.util.regex.Pattern;
 
 public class App {
     public static void main(String[] args) {
 
-        Employee[] employees = readEmployees();
+        ArrayList<Employee> employees = readEmployees();
 
         for (Employee employee: employees) {
             System.out.println(employee);
@@ -35,8 +36,8 @@ public class App {
 
     }
 
-    private static Employee[] readEmployees() {
-        Employee[] employees = new Employee[8];
+    private static ArrayList<Employee> readEmployees() {
+        ArrayList<Employee> employees = new ArrayList<>();
 
         try {
             // create a FileReader object connected to the File
@@ -48,7 +49,7 @@ public class App {
             //skip header line
             bufferedReader.readLine();
 
-            int index = 0;
+
             // read until there is no more data
             while ((line = bufferedReader.readLine()) != null) {
 //                System.out.println(line);
@@ -82,9 +83,9 @@ public class App {
 //                OR
 //                employee.setPayRate(Double.parseDouble(parts[3]));
 
-                employees[index] = employee;
+                employees.add(employee) ;
 //                System.out.println(employee);
-                index = index + 1; //index++
+
             }
             // close the stream and release the resources
             bufferedReader.close();
